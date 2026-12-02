@@ -1,66 +1,136 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+<h1 align="center">👥 Employ: Cadastro de Funcionários</h1>
 
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  Sistema web em Laravel para cadastrar, buscar, editar e excluir funcionários e gerar relatórios em PDF por unidade.
 </p>
 
-## About Laravel
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-8.1+-777BB4?logo=php&logoColor=white" alt="PHP 8.1+" />
+  <img src="https://img.shields.io/badge/Laravel-10-FF2D20?logo=laravel&logoColor=white" alt="Laravel 10" />
+  <img src="https://img.shields.io/badge/MySQL-banco_de_dados-4479A1?logo=mysql&logoColor=white" alt="MySQL" />
+  <img src="https://img.shields.io/badge/Bootstrap-5-7952B3?logo=bootstrap&logoColor=white" alt="Bootstrap 5" />
+  <img src="https://img.shields.io/badge/DomPDF-relatórios-E34F26" alt="DomPDF" />
+</p>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 📌 Sobre o projeto
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+O **Employ** é uma aplicação MVC em Laravel para o RH gerenciar funcionários: dados pessoais, endereço, contratação, unidade (*facility*), cargo e regime de trabalho. Há também um **relatório em PDF** com os funcionários de cada unidade.
 
-## Learning Laravel
+Construí o projeto para praticar o ciclo completo de uma aplicação Laravel: rotas, controllers, Eloquent, migrations, views Blade e integração com uma biblioteca de terceiros (geração de PDF).
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ✨ Funcionalidades
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Cadastro de funcionários** com dados pessoais, endereço, datas de contratação e desligamento, unidade, cargo e observações
+- **Regime de trabalho** (Full-Time / Part-Time) salvo como **JSON** no banco, com *cast* automático para array no model
+- **Busca** por nome, unidade ou regime de trabalho
+- **Detalhes, edição e exclusão** de funcionários
+- **SSN protegido na listagem**: o número só aparece em uma página de detalhe separada
+- **Máscara de SSN** (`000-00-0000`) aplicada no front com JavaScript
+- **Relatório em PDF por unidade**: escolha a *facility* e o PDF é gerado com **DomPDF** e aberto no navegador
+- Layout com **sidebar retrátil** e Bootstrap
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains over 2000 video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Tecnologias
 
-## Laravel Sponsors
+| Tecnologia | Uso |
+|---|---|
+| [Laravel 10](https://laravel.com/) | Framework MVC (rotas, controllers, Eloquent, migrations) |
+| PHP 8.1+ | Linguagem do back-end |
+| MySQL | Banco de dados |
+| Blade | Templates das views com layout compartilhado |
+| [laravel-dompdf](https://github.com/barryvdh/laravel-dompdf) | Geração do relatório em PDF |
+| Bootstrap 5 + JavaScript | Interface, sidebar e máscara de SSN |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the Laravel [Patreon page](https://patreon.com/taylorotwell).
+## 🧭 Rotas
 
-### Premium Partners
+| Método | Rota | Descrição |
+|---|---|---|
+| `GET` | `/` | Lista e busca funcionários (`?search=`) |
+| `GET` | `/register` | Formulário de cadastro |
+| `POST` | `/create` | Salva um novo funcionário |
+| `GET` | `/employee/{id}` | Detalhes do funcionário |
+| `GET` | `/employeessn/{id}` | Detalhes com SSN visível |
+| `GET` | `/edit/{id}` | Formulário de edição |
+| `PUT` | `/employee/update/{id}` | Atualiza o funcionário |
+| `DELETE` | `/delete/{id}` | Exclui o funcionário |
+| `GET` | `/report` | Seleção de unidade para o relatório |
+| `POST` | `/generate-report` | Gera o PDF da unidade escolhida |
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Cubet Techno Labs](https://cubettech.com)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[Many](https://www.many.co.uk)**
-- **[Webdock, Fast VPS Hosting](https://www.webdock.io/en)**
-- **[DevSquad](https://devsquad.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[OP.GG](https://op.gg)**
-- **[WebReinvent](https://webreinvent.com/?utm_source=laravel&utm_medium=github&utm_campaign=patreon-sponsors)**
-- **[Lendio](https://lendio.com)**
+## 🗂️ Estrutura principal
 
-## Contributing
+```
+app/
+├── Http/Controllers/
+│   ├── EmployeeController.php   # CRUD e busca
+│   └── ReportController.php     # Relatório em PDF
+└── Models/Employee.php          # Model com cast de "items" (JSON → array)
+database/migrations/
+└── ..._create_employees_table.php
+resources/views/
+├── layouts/main.blade.php       # Layout base com sidebar
+├── welcome.blade.php            # Listagem + busca
+├── register.blade.php / edit.blade.php
+├── employee.blade.php / employeessn.blade.php
+├── report.blade.php             # Escolha da unidade
+└── pdf.blade.php                # Template do PDF
+routes/web.php
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 🚀 Como rodar
 
-## Code of Conduct
+**Pré-requisitos:** PHP 8.1+, Composer e MySQL.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+# 1. Clone o repositório
+git clone https://github.com/DiegoReso/Employ-Laravel.git
+cd Employ-Laravel
 
-## Security Vulnerabilities
+# 2. Instale as dependências
+composer install
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+# 3. Configure o ambiente
+cp .env.example .env
+php artisan key:generate
+```
 
-## License
+Edite o `.env` com os dados do seu MySQL (crie o banco antes):
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=employ
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+```bash
+# 4. Crie as tabelas
+php artisan migrate
+
+# 5. Suba o servidor
+php artisan serve
+```
+
+Acesse **http://localhost:8000**.
+
+## 📚 O que pratiquei
+
+- Arquitetura **MVC** com Laravel
+- **Eloquent ORM**: consultas com `where` / `orWhere` / `orWhereJsonContains`, `findOrFail`, *mass assignment* com `$fillable`
+- **Migrations** e coluna **JSON** com *cast* no model
+- Views **Blade** com layout e seções reutilizáveis
+- Spoofing de métodos HTTP (`PUT` / `DELETE`) em formulários
+- Integração com pacote de terceiros para **gerar PDF**
+
+## 🔮 Melhorias futuras
+
+- [ ] Validação dos dados com *Form Requests*
+- [ ] Autenticação e controle de acesso
+- [ ] Paginação na listagem
+- [ ] Testes automatizados (PHPUnit)
+
+## 👨‍💻 Autor
+
+Feito por **Diego Reis**: [GitHub](https://github.com/DiegoReso)
